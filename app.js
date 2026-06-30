@@ -906,14 +906,27 @@ function saveSettings() {
 }
 
 function setupInstallExperience() {
+  const installPanel = $("#install-panel");
   const installButton = $("#install-app-button");
   const installNote = $("#install-note");
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-  if (standalone) {
-    installNote.textContent = "Bereits installiert — du kannst Sog's direkt vom Home-Bildschirm öffnen.";
+  const showInstalledState = () => {
+    installPanel.classList.add("is-installed");
+    installNote.textContent = "Installiert — du findest Sog's jetzt in deiner App-Übersicht.";
     installButton.hidden = true;
+    installButton.disabled = true;
+    localStorage.setItem("sogs-installed", "true");
+  };
+
+  if (standalone) {
+    showInstalledState();
+    return;
+  }
+
+  if (localStorage.getItem("sogs-installed") === "true") {
+    showInstalledState();
     return;
   }
 
@@ -923,6 +936,9 @@ function setupInstallExperience() {
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
+    localStorage.removeItem("sogs-installed");
+    installPanel.classList.remove("is-installed");
+    installButton.disabled = false;
     deferredInstallPrompt = event;
     installButton.hidden = false;
   });
@@ -940,8 +956,7 @@ function setupInstallExperience() {
   });
 
   window.addEventListener("appinstalled", () => {
-    installNote.textContent = "Installiert — Sog's ist jetzt auf deinem Home-Bildschirm.";
-    installButton.hidden = true;
+    showInstalledState();
     showToast("Fertig installiert. Leiwand!");
   });
 }
