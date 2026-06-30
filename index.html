@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#153f36" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Sog's" />
+    <meta
+      name="description"
+      content="Sog's — fluency training for Austrian German and everyday conversations in Vienna."
+    />
+    <title>Sog's — Österreichisch sprechen, ohne nachzudenken</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/sogs-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/sogs-icon.svg" />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-view-target="home" aria-label="Zur Startseite">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-word">Sog's!</span>
+          <span class="brand-place">Wien</span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Hauptnavigation">
+          <button class="nav-link is-active" type="button" data-view-target="home">Heute</button>
+          <button class="nav-link" type="button" data-view-target="phrases">Redewendungen</button>
+          <button class="nav-link" type="button" data-view-target="progress">Fortschritt</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="streak-chip" title="Deine aktuelle Serie">
+            <span aria-hidden="true">✦</span>
+            <strong id="header-streak">6</strong>
+            <span class="streak-label">Tage</span>
+          </div>
+          <button class="icon-button" id="settings-button" type="button" aria-label="Einstellungen öffnen">
+            <span aria-hidden="true">•••</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="view is-active" id="home-view" data-view="home">
+          <div class="hero section-wrap">
+            <div class="hero-copy reveal">
+              <div class="eyebrow"><span></span> Heute · 12 Minuten</div>
+              <h1>Weniger denken.<br /><em>Mehr reden.</em></h1>
+              <p>
+                Dein tägliches Sprechtraining für Wien. Echte Situationen, österreichische Wendungen
+                und sanfter Druck gegen die Denkpause.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" type="button" data-start-scenario="wuerstelstand">
+                  Training starten <span aria-hidden="true">→</span>
+                </button>
+                <button class="text-button" type="button" data-start-mode="rapid">
+                  <span class="play-dot" aria-hidden="true">▶</span> 60-Sekunden-Warm-up
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-scene reveal reveal-delay-1" aria-label="Vorschau einer Gesprächsübung">
+              <div class="scene-stamp">04 / 08</div>
+              <div class="scene-note">HEUTIGE MISSION</div>
+              <div class="conversation-card">
+                <div class="conversation-meta">
+                  <div class="avatar avatar-illustrated" aria-hidden="true">M</div>
+                  <div>
+                    <span>Dein Gegenüber</span>
+                    <strong>Michi vom Würstelstand</strong>
+                  </div>
+                  <div class="live-dot"><span></span> LIVE</div>
+                </div>
+                <blockquote>„Mit Senf oder Kren?“</blockquote>
+                <div class="waveform" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="response-preview">
+                  <span>Deine Antwort</span>
+                  <strong>„Mit Kren, bitte — und a Semmel dazu.“</strong>
+                </div>
+              </div>
+              <div class="coach-sticker">
+                <span>WIEN-TIPP</span>
+                <strong>„a“ statt „eine“ —<br />locker, nicht aufgesetzt.</strong>
+              </div>
+            </div>
+          </div>
+
+          <section class="ticker" aria-label="Trainingsprinzipien">
+            <div class="ticker-track">
+              <span>Hören</span><b>✦</b><span>Antworten</span><b>✦</b><span>Weiterreden</span><b>✦</b><span>Wienerisch klingen</span><b>✦</b>
+              <span aria-hidden="true">Hören</span><b aria-hidden="true">✦</b><span aria-hidden="true">Antworten</span><b aria-hidden="true">✦</b><span aria-hidden="true">Weiterreden</span><b aria-hidden="true">✦</b><span aria-hidden="true">Wienerisch klingen</span><b aria-hidden="true">✦</b>
+            </div>
+          </section>
+
+          <section class="section-wrap practice-section">
+            <div class="section-heading reveal">
+              <div>
+                <div class="eyebrow"><span></span> Alltag, aber echt</div>
+                <h2>Wähl deine Situation</h2>
+              </div>
+              <p>Kein Lehrbuchdeutsch. Du übst genau die Momente, in denen die Wörter sonst verschwinden.</p>
+            </div>
+
+            <div class="scenario-grid" id="scenario-grid">
+              <article class="scenario-card featured reveal" data-scenario-card="wuerstelstand">
+                <div class="card-number">01</div>
+                <div class="scenario-icon" aria-hidden="true">♨</div>
+                <div class="difficulty">Locker · 4 Min</div>
+                <h3>Beim Würstelstand</h3>
+                <p>Bestellen, nachfragen und einen kleinen Schmäh führen.</p>
+                <div class="scenario-footer">
+                  <div class="mini-avatars" aria-hidden="true"><span>M</span><span>Du</span></div>
+                  <button type="button" aria-label="Beim Würstelstand starten" data-start-scenario="wuerstelstand">→</button>
+                </div>
+              </article>
+
+              <article class="scenario-card reveal reveal-delay-1" data-scenario-card="nachbarin">
+                <div class="card-number">02</div>
+                <div class="scenario-icon" aria-hidden="true">⌂</div>
+                <div class="difficulty">Natürlich · 5 Min</div>
+                <h3>Im Stiegenhaus</h3>
+                <p>Small Talk mit der Nachbarin, ohne nach zwei Sätzen auszusteigen.</p>
+                <div class="scenario-footer">
+                  <span class="local-tag">„Na, alles gut?“</span>
+                  <button type="button" aria-label="Im Stiegenhaus starten" data-start-scenario="nachbarin">→</button>
+                </div>
+              </article>
+
+              <article class="scenario-card dark reveal reveal-delay-2" data-scenario-card="arbeit">
+                <div class="card-number">03</div>
+                <div class="scenario-icon" aria-hidden="true">↗</div>
+                <div class="difficulty">Beruf · 6 Min</div>
+                <h3>Im Jour fixe</h3>
+                <p>Spontan reagieren, höflich widersprechen und Zeit gewinnen.</p>
+                <div class="scenario-footer">
+                  <span class="local-tag">B2 → C1</span>
+                  <button type="button" aria-label="Im Jour fixe starten" data-start-scenario="arbeit">→</button>
+                </div>
+              </article>
+
+              <article class="scenario-card coral reveal" data-scenario-card="heuriger">
+                <div class="card-number">04</div>
+                <div class="scenario-icon" aria-hidden="true">♬</div>
+                <div class="difficulty">Wienerisch · 5 Min</div>
+                <h3>Beim Heurigen</h3>
+                <p>Mitreden, eine Geschichte erzählen und den Ton treffen.</p>
+                <div class="scenario-footer">
+                  <span class="local-tag">a bissl Dialekt</span>
+                  <button type="button" aria-label="Beim Heurigen starten" data-start-scenario="heuriger">→</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-wrap phrase-feature reveal">
+            <div class="phrase-feature-copy">
+              <div class="eyebrow light"><span></span> Wendung des Tages</div>
+              <div class="big-quote">„</div>
+              <h2>Das geht sich aus.</h2>
+              <p>
+                Der österreichische Alleskönner für <em>es passt, es reicht, es ist machbar</em> — zeitlich,
+                räumlich oder finanziell.
+              </p>
+              <div class="phrase-actions">
+                <button class="listen-button" type="button" data-speak="Das geht sich aus.">
+                  <span aria-hidden="true">◖</span> Anhören
+                </button>
+                <button class="light-link" type="button" data-view-target="phrases">Mehr Wendungen →</button>
+              </div>
+            </div>
+            <div class="phrase-examples">
+              <div><span>IM KAFFEEHAUS</span><strong>„Geht sich noch ein Kaffee aus?“</strong></div>
+              <div><span>BEI DER ARBEIT</span><strong>„Bis Freitag geht sich das aus.“</strong></div>
+              <div><span>IM ALLTAG</span><strong>„Zwei Leute gehen sich hinten noch aus.“</strong></div>
+            </div>
+          </section>
+
+          <section class="section-wrap progress-preview reveal">
+            <div class="progress-copy">
+              <div class="eyebrow"><span></span> Deine Woche</div>
+              <h2 id="progress-preview-title">Heute fängt’s<br /><em>einfach an.</em></h2>
+              <p id="progress-preview-copy">Deine erste Antwort setzt den Ausgangspunkt. Danach wird jeder kleine Fortschritt sichtbar.</p>
+              <button class="outline-button" type="button" data-view-target="progress">Fortschritt ansehen →</button>
+            </div>
+            <div class="progress-board">
+              <div class="progress-stat main-stat">
+                <span>Ø Antwortstart</span>
+                <strong id="home-start-time">1,8<small>s</small></strong>
+                <div class="trend positive">↘ 0,6 s diese Woche</div>
+              </div>
+              <div class="week-bars" id="week-bars" aria-label="Sprechminuten der letzten sieben Tage"></div>
+              <div class="progress-mini-grid">
+                <div><span>Aktive Wörter</span><strong id="active-words">142</strong></div>
+                <div><span>Lokale Wendungen</span><strong id="local-phrases">18</strong></div>
+                <div><span>Sprechminuten</span><strong id="speak-minutes">47</strong></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view practice-view" id="practice-view" data-view="practice" aria-live="polite">
+          <div class="practice-topline">
+            <button class="back-button" type="button" data-view-target="home">← Heute</button>
+            <div class="step-progress" aria-label="Übungsfortschritt">
+              <span id="practice-step-label">Situation 1 von 4</span>
+              <div><i id="practice-progress-bar"></i></div>
+            </div>
+            <button class="icon-button" type="button" id="practice-help" aria-label="Tipp anzeigen">?</button>
+          </div>
+
+          <div class="practice-layout section-wrap">
+            <section class="practice-stage">
+              <div class="stage-context">
+                <span class="stage-icon" id="stage-icon" aria-hidden="true">♨</span>
+                <div>
+                  <span id="stage-mode">Beim Würstelstand</span>
+                  <strong id="stage-goal">Bestellen & locker reagieren</strong>
+                </div>
+                <div class="pressure-toggle">
+                  <span>Denkpause</span>
+                  <strong id="countdown-display">3,0 s</strong>
+                </div>
+              </div>
+
+              <div class="prompt-area" id="prompt-area">
+                <div class="speaker-line">
+                  <div class="avatar avatar-large" id="speaker-avatar" aria-hidden="true">M</div>
+                  <div>
+                    <span id="speaker-role">Michi · Würstelstand</span>
+                    <small>spricht mit dir</small>
+                  </div>
+                  <button class="audio-button" id="play-prompt" type="button" aria-label="Frage anhören">◖</button>
+                </div>
+                <blockquote id="prompt-text">„Grüß dich! Was darf’s sein?“</blockquote>
+                <p class="prompt-hint" id="prompt-hint">Antworte in einem ganzen Satz und stell gleich eine Rückfrage.</p>
+              </div>
+
+              <div class="answer-area" id="answer-area">
+                <div class="recording-status">
+                  <span id="status-dot"></span>
+                  <strong id="recording-label">Bereit, wenn du es bist</strong>
+                  <span id="recording-time">00:00</span>
+                </div>
+                <div class="transcript" id="transcript" contenteditable="true" role="textbox" aria-label="Deine Antwort" data-placeholder="Deine Antwort erscheint hier …"></div>
+                <div class="mic-row">
+                  <div class="mic-tip"><kbd>Leertaste</kbd><span>zum Starten / Stoppen</span></div>
+                  <button class="mic-button" id="mic-button" type="button" aria-label="Aufnahme starten">
+                    <span class="mic-icon" aria-hidden="true"></span>
+                    <span class="mic-rings" aria-hidden="true"></span>
+                  </button>
+                  <button class="skip-button" id="skip-button" type="button">Überspringen</button>
+                </div>
+                <p class="browser-note" id="browser-note" hidden>
+                  Spracherkennung ist hier nicht verfügbar. Tipp deine Antwort ein und wähle „Auswerten“.
+                </p>
+                <button class="evaluate-button" id="evaluate-button" type="button">Antwort auswerten →</button>
+              </div>
+
+              <div class="feedback-area" id="feedback-area" hidden>
+                <div class="feedback-heading">
+                  <div>
+                    <div class="eyebrow"><span></span> Sofort-Feedback</div>
+                    <h2 id="feedback-title">Guat! Das war schon flüssig.</h2>
+                  </div>
+                  <div class="score-ring" id="score-ring"><strong id="fluency-score">82</strong><span>/100</span></div>
+                </div>
+                <div class="feedback-metrics">
+                  <div><span>Antwortstart</span><strong id="metric-start">1,8 s</strong><small id="metric-start-note">spontan</small></div>
+                  <div><span>Sprechtempo</span><strong id="metric-pace">112</strong><small>Wörter / Min.</small></div>
+                  <div><span>Füllwörter</span><strong id="metric-fillers">1</strong><small id="metric-filler-note">„ähm“</small></div>
+                </div>
+                <div class="coach-feedback">
+                  <div class="coach-avatar" aria-hidden="true">S</div>
+                  <div>
+                    <span>SOG'S COACH</span>
+                    <p id="coach-message">Dein Einstieg war direkt. Häng beim nächsten Mal mit „und“ oder „übrigens“ noch einen Gedanken an.</p>
+                  </div>
+                </div>
+                <div class="natural-version">
+                  <span>SO KLINGT'S NOCH NATÜRLICHER</span>
+                  <p id="natural-answer">„Servus! Für mich bitte a Käsekrainer mit Kren — und a Semmel dazu, wenn’s geht.“</p>
+                  <button type="button" id="speak-natural" aria-label="Natürlichere Antwort anhören">◖</button>
+                </div>
+                <div class="feedback-actions">
+                  <button class="outline-button" id="retry-button" type="button">Nochmal sagen</button>
+                  <button class="primary-button" id="next-prompt-button" type="button">Weiterreden →</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="practice-sidebar">
+              <div class="sidebar-card coaching-card">
+                <span class="sidebar-kicker">DEIN FOKUS</span>
+                <h3>Nicht perfekt.<br />Nur <em>ohne Stopp.</em></h3>
+                <p>Ein kleiner Fehler ist besser als eine große Denkpause.</p>
+                <div class="focus-meter"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="sidebar-card rescue-card">
+                <span class="sidebar-kicker">WENN DU HÄNGST</span>
+                <button type="button" data-insert-phrase="Also, ich würd sagen, …">„Also, ich würd sagen …“ <b>+</b></button>
+                <button type="button" data-insert-phrase="Wie soll ich sagen, …">„Wie soll ich sagen …“ <b>+</b></button>
+                <button type="button" data-insert-phrase="Jedenfalls …">„Jedenfalls …“ <b>+</b></button>
+              </div>
+              <div class="sidebar-card level-card">
+                <span class="sidebar-kicker">SPRACHFARBE</span>
+                <div class="register-switch" role="group" aria-label="Sprachregister">
+                  <button class="is-active" type="button" data-register="standard">Standard</button>
+                  <button type="button" data-register="local">Wienerisch</button>
+                </div>
+                <p id="register-note">Österreichisches Standarddeutsch — natürlich und überall passend.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view phrase-library" id="phrases-view" data-view="phrases">
+          <div class="phrase-hero section-wrap">
+            <div>
+              <div class="eyebrow"><span></span> Sprachwerkzeug</div>
+              <h1>Wörter, die dir<br /><em>Zeit verschaffen.</em></h1>
+            </div>
+            <p>
+              Redewendungen sind kein Schmuck. Sie sind fertige Bausteine, die deinen Kopf beim Sprechen entlasten.
+            </p>
+          </div>
+          <div class="phrase-controls section-wrap">
+            <div class="phrase-filters" role="group" aria-label="Wendungen filtern">
+              <button class="is-active" type="button" data-phrase-filter="all">Alle</button>
+              <button type="button" data-phrase-filter="standard">Österreichisch</button>
+              <button type="button" data-phrase-filter="vienna">Wienerisch</button>
+              <button type="button" data-phrase-filter="rescue">Zeit gewinnen</button>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="phrase-search" type="search" placeholder="Wendung suchen …" />
+            </label>
+          </div>
+          <div class="phrase-grid section-wrap" id="phrase-grid"></div>
+          <div class="empty-state section-wrap" id="phrase-empty" hidden>Keine Wendung gefunden — probier einen anderen Begriff.</div>
+        </section>
+
+        <section class="view progress-page" id="progress-view" data-view="progress">
+          <div class="progress-hero section-wrap">
+            <div>
+              <div class="eyebrow"><span></span> Dein Fortschritt</div>
+              <h1>Flüssigkeit wächst<br /><em>in Sekunden.</em></h1>
+            </div>
+            <div class="level-seal"><span>LEVEL</span><strong>B2+</strong><small>auf dem Weg zu C1</small></div>
+          </div>
+
+          <div class="progress-dashboard section-wrap">
+            <section class="chart-card wide-card">
+              <div class="card-heading">
+                <div><span>ANTWORTSTART</span><h2>Weniger Denkpause</h2></div>
+                <div class="period-pill">Letzte 7 Antworten</div>
+              </div>
+              <div class="line-chart" id="line-chart" aria-label="Antwortstart der letzten sieben Tage">
+                <div class="chart-grid"><i></i><i></i><i></i><i></i></div>
+                <svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ef6a4d" stop-opacity=".28"/><stop offset="1" stop-color="#ef6a4d" stop-opacity="0"/></linearGradient></defs>
+                  <path class="area" d="M 0 40 C 70 42, 75 74, 120 73 S 190 105, 235 98 S 310 119, 355 127 S 430 144, 475 142 S 540 168, 590 160 S 660 182, 700 178 L 700 220 L 0 220 Z" />
+                  <path class="line" d="M 0 40 C 70 42, 75 74, 120 73 S 190 105, 235 98 S 310 119, 355 127 S 430 144, 475 142 S 540 168, 590 160 S 660 182, 700 178" />
+                </svg>
+                <div class="chart-labels"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>Heute</span></div>
+              </div>
+              <div class="chart-summary"><strong>3,1 s</strong><span>→</span><strong class="accent">1,8 s</strong><p>Dein Gehirn findet bekannte Satzbausteine schneller.</p></div>
+            </section>
+
+            <section class="chart-card streak-card">
+              <span class="card-kicker">AKTUELLE SERIE</span>
+              <div class="streak-number"><strong id="progress-streak">6</strong><span>Tage<br />am Stück</span></div>
+              <div class="calendar-row" id="calendar-row"></div>
+              <p>Noch ein Tag bis zu deiner längsten Serie.</p>
+            </section>
+
+            <section class="chart-card phrase-mastery">
+              <div class="card-heading"><div><span>AKTIV VERWENDET</span><h2>Deine Wendungen</h2></div><strong id="mastery-count">18</strong></div>
+              <div class="mastery-list" id="mastery-list">
+                <div><span>Das geht sich aus.</span><i style="--mastery: 92%"></i><b>sitzt</b></div>
+                <div><span>Passt schon.</span><i style="--mastery: 81%"></i><b>sicher</b></div>
+                <div><span>Schauen wir einmal.</span><i style="--mastery: 68%"></i><b>üben</b></div>
+                <div><span>Ich kenn mich aus.</span><i style="--mastery: 54%"></i><b>neu</b></div>
+              </div>
+              <button class="text-button" type="button" data-view-target="phrases">Alle Wendungen trainieren →</button>
+            </section>
+
+            <section class="chart-card next-goal">
+              <span class="card-kicker">NÄCHSTES ZIEL</span>
+              <div class="goal-ring"><strong id="goal-percent">74%</strong></div>
+              <h2>10 Antworten<br />unter 2 Sekunden</h2>
+              <p id="goal-copy">Noch 3 spontane Antworten — das geht sich heute aus.</p>
+              <button class="primary-button" type="button" data-start-mode="rapid">Jetzt trainieren →</button>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <button class="is-active" type="button" data-view-target="home"><span aria-hidden="true">⌂</span>Heute</button>
+        <button type="button" data-view-target="phrases"><span aria-hidden="true">“</span>Wendungen</button>
+        <button type="button" data-view-target="progress"><span aria-hidden="true">↗</span>Fortschritt</button>
+      </nav>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div><span>EINSTELLUNGEN</span><h2>Dein Training</h2></div>
+          <button class="icon-button" value="cancel" aria-label="Schließen">×</button>
+        </div>
+        <label class="setting-row">
+          <span><strong>Automatisch vorlesen</strong><small>Jede neue Frage anhören</small></span>
+          <input id="auto-speak-setting" type="checkbox" checked />
+        </label>
+        <label class="setting-row">
+          <span><strong>Sanfter Zeitdruck</strong><small>3 Sekunden bis zum Sprechstart</small></span>
+          <input id="pressure-setting" type="checkbox" checked />
+        </label>
+        <label class="setting-select">
+          <span><strong>Bevorzugte Stimme</strong><small>Wenn verfügbar, verwenden wir Deutsch (Österreich).</small></span>
+          <select id="voice-select"><option value="">Automatisch · de-AT</option></select>
+        </label>
+        <div class="install-panel" id="install-panel">
+          <div class="install-app-icon" aria-hidden="true">S</div>
+          <div>
+            <strong>Sog's am Handy</strong>
+            <small id="install-note">Installiere die App auf deinem Home-Bildschirm.</small>
+          </div>
+          <button class="outline-button" id="install-app-button" type="button" hidden>Installieren</button>
+        </div>
+        <button class="primary-button dialog-save" value="default">Passt, speichern</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "Sog's — Österreichisch sprechen",
+  "short_name": "Sog's",
+  "description": "Tägliches Sprechtraining für flüssiges österreichisches Deutsch in Wien.",
+  "lang": "de-AT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f5f0e5",
+  "theme_color": "#153f36",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {
+      "src": "./assets/sogs-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Training starten",
+      "short_name": "Training",
+      "description": "Direkt mit der heutigen Sprechübung beginnen",
+      "url": "./?start=training"
+    },
+    {
+      "name": "Wendungen",
+      "short_name": "Wendungen",
+      "description": "Österreichische Redewendungen wiederholen",
+      "url": "./?view=phrases"
+    }
+  ]
+}

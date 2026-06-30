@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Sog's app icon</title>
+  <desc id="desc">A warm cream app icon with a dark green speech shape and a coral S.</desc>
+  <rect width="512" height="512" rx="116" fill="#f5f0e5"/>
+  <path d="M92 119c58-63 197-78 280-27 74 45 82 163 29 229-36 44-93 68-153 67l-78 54 17-74c-72-33-129-108-95-249Z" fill="#153f36"/>
+  <circle cx="254" cy="241" r="112" fill="#ef6a4d"/>
+  <path d="M300 185c-14-17-31-25-52-25-27 0-45 12-45 31 0 17 14 24 47 33 48 13 71 31 71 68 0 43-34 70-87 70-39 0-72-15-94-44l34-31c18 23 38 34 62 34 27 0 44-11 44-29 0-17-13-25-49-35-46-13-68-30-68-65 0-43 34-72 86-72 36 0 66 12 86 36l-35 29Z" fill="#fffaf0"/>
+  <circle cx="377" cy="129" r="21" fill="#dbe87a"/>
+</svg>
