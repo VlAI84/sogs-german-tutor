@@ -1,11 +1,14 @@
-const CACHE_VERSION = "sogs-v4";
+const CACHE_VERSION = "sogs-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=3",
-  "./app.js?v=3",
+  "./styles.css?v=4",
+  "./app.js?v=4",
   "./manifest.webmanifest",
-  "./assets/sogs-icon.svg"
+  "./assets/sogs-icon.svg",
+  "./assets/sogs-icon-180.png",
+  "./assets/sogs-icon-192.png",
+  "./assets/sogs-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

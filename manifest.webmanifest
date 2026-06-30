@@ -12,12 +12,25 @@
   "background_color": "#f5f0e5",
   "theme_color": "#153f36",
   "categories": ["education", "lifestyle"],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./assets/sogs-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./assets/sogs-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/sogs-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/sogs-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [

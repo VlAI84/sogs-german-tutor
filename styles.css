@@ -1694,6 +1694,10 @@ kbd {
   background: rgba(219, 232, 122, 0.62);
 }
 
+.install-panel.is-pending {
+  background: rgba(242, 201, 76, 0.28);
+}
+
 .install-app-icon {
   width: 40px;
   height: 40px;

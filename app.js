@@ -913,11 +913,20 @@ function setupInstallExperience() {
   const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
   const showInstalledState = () => {
+    localStorage.removeItem("sogs-install-pending");
     installPanel.classList.add("is-installed");
+    installPanel.classList.remove("is-pending");
     installNote.textContent = "Installiert — du findest Sog's jetzt in deiner App-Übersicht.";
     installButton.hidden = true;
     installButton.disabled = true;
-    localStorage.setItem("sogs-installed", "true");
+  };
+
+  const showPendingState = () => {
+    installPanel.classList.add("is-pending");
+    installPanel.classList.remove("is-installed");
+    installNote.textContent = "Android bereitet die App noch vor. Erst wenn Sog's separat geöffnet werden kann, ist die Installation fertig.";
+    installButton.hidden = true;
+    installButton.disabled = true;
   };
 
   if (standalone) {
@@ -925,10 +934,13 @@ function setupInstallExperience() {
     return;
   }
 
-  if (localStorage.getItem("sogs-installed") === "true") {
-    showInstalledState();
+  localStorage.removeItem("sogs-installed");
+  const pendingSince = Number(localStorage.getItem("sogs-install-pending") || 0);
+  if (pendingSince && Date.now() - pendingSince < 15 * 60 * 1000) {
+    showPendingState();
     return;
   }
+  localStorage.removeItem("sogs-install-pending");
 
   installNote.textContent = isAppleMobile
     ? "In Safari: Teilen antippen und „Zum Home-Bildschirm“ wählen."
@@ -937,7 +949,9 @@ function setupInstallExperience() {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     localStorage.removeItem("sogs-installed");
+    localStorage.removeItem("sogs-install-pending");
     installPanel.classList.remove("is-installed");
+    installPanel.classList.remove("is-pending");
     installButton.disabled = false;
     deferredInstallPrompt = event;
     installButton.hidden = false;
@@ -956,8 +970,9 @@ function setupInstallExperience() {
   });
 
   window.addEventListener("appinstalled", () => {
-    showInstalledState();
-    showToast("Fertig installiert. Leiwand!");
+    localStorage.setItem("sogs-install-pending", String(Date.now()));
+    showPendingState();
+    showToast("Android bereitet Sog's jetzt im Hintergrund vor.");
   });
 }
 
