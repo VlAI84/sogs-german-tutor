@@ -45,6 +45,12 @@
       "short_name": "Wendungen",
       "description": "Österreichische Redewendungen wiederholen",
       "url": "./?view=phrases"
+    },
+    {
+      "name": "Mit Sog sprechen",
+      "short_name": "Live-Tutor",
+      "description": "Ein spontanes Gespräch auf österreichischem Deutsch starten",
+      "url": "./?view=tutor"
     }
   ]
 }

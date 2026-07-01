@@ -1,9 +1,10 @@
-const CACHE_VERSION = "sogs-v5";
+const CACHE_VERSION = "sogs-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=4",
-  "./app.js?v=4",
+  "./styles.css?v=8",
+  "./app.js?v=8",
+  "./realtime-tutor.js?v=8",
   "./manifest.webmanifest",
   "./assets/sogs-icon.svg",
   "./assets/sogs-icon-180.png",
@@ -29,6 +30,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+  const scopePath = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+  if (requestUrl.pathname.startsWith(`${scopePath}/api/`)) return;
 
   if (event.request.mode === "navigate") {
     event.respondWith(

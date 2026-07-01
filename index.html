@@ -16,7 +16,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/sogs-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/sogs-icon-180.png" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -31,6 +31,7 @@
 
         <nav class="desktop-nav" aria-label="Hauptnavigation">
           <button class="nav-link is-active" type="button" data-view-target="home">Heute</button>
+          <button class="nav-link tutor-nav-link" type="button" data-view-target="tutor"><span></span>Live-Tutor</button>
           <button class="nav-link" type="button" data-view-target="phrases">Redewendungen</button>
           <button class="nav-link" type="button" data-view-target="progress">Fortschritt</button>
         </nav>
@@ -63,6 +64,10 @@
                 </button>
                 <button class="text-button" type="button" data-start-mode="rapid">
                   <span class="play-dot" aria-hidden="true">▶</span> 60-Sekunden-Warm-up
+                </button>
+                <button class="live-tutor-link" type="button" data-view-target="tutor">
+                  <span class="live-orb" aria-hidden="true"></span>
+                  Mit Sog live sprechen
                 </button>
               </div>
             </div>
@@ -323,6 +328,128 @@
           </div>
         </section>
 
+        <section class="view tutor-view" id="tutor-view" data-view="tutor">
+          <div class="tutor-heading section-wrap">
+            <div>
+              <div class="eyebrow light"><span></span> Phase 2 · Live-Gespräch</div>
+              <h1>Red mit Sog.<br /><em>Ganz ohne Skript.</em></h1>
+            </div>
+            <p>
+              Ein echtes Gespräch auf österreichischem Deutsch. Sog hört zu, reagiert, hilft bei
+              Denkpausen und merkt sich deine wichtigsten Sprachmuster.
+            </p>
+          </div>
+
+          <div class="tutor-layout section-wrap">
+            <section class="tutor-studio" aria-label="Live-Gespräch mit Sog">
+              <div class="tutor-studio-top">
+                <div class="tutor-identity">
+                  <span class="tutor-online-dot" aria-hidden="true"></span>
+                  <div><strong>Sog</strong><small id="tutor-provider-label">dein Sprachcoach aus Wien</small></div>
+                </div>
+                <div class="tutor-studio-status">
+                  <span class="tutor-provider-pill" id="tutor-provider-pill">VOICE</span>
+                  <span class="tutor-session-time" id="tutor-session-time">00:00</span>
+                </div>
+              </div>
+
+              <div class="tutor-avatar-stage" id="tutor-avatar-stage" data-state="idle">
+                <div class="avatar-aura aura-one" aria-hidden="true"></div>
+                <div class="avatar-aura aura-two" aria-hidden="true"></div>
+                <div class="tutor-video-shell" id="tutor-video-shell" hidden>
+                  <iframe
+                    id="tutor-video-frame"
+                    title="Video-Gespräch mit Sog"
+                    allow="camera; microphone; autoplay; fullscreen; display-capture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  ></iframe>
+                  <div class="tutor-video-loading" id="tutor-video-loading">
+                    <span class="video-loading-orb" aria-hidden="true"></span>
+                    <strong>Sog kommt gleich ins Gespräch …</strong>
+                    <small>Tavus baut den sicheren Videoraum auf.</small>
+                  </div>
+                  <div class="tutor-video-badge"><i></i> LIVE · TAVUS</div>
+                </div>
+                <div class="sog-avatar" aria-hidden="true">
+                  <div class="sog-hair"></div>
+                  <div class="sog-ear sog-ear-left"></div>
+                  <div class="sog-ear sog-ear-right"></div>
+                  <div class="sog-face">
+                    <div class="sog-brow sog-brow-left"></div>
+                    <div class="sog-brow sog-brow-right"></div>
+                    <div class="sog-eye sog-eye-left"><i></i></div>
+                    <div class="sog-eye sog-eye-right"><i></i></div>
+                    <div class="sog-nose"></div>
+                    <div class="sog-mouth"><i></i></div>
+                  </div>
+                  <div class="sog-neck"></div>
+                  <div class="sog-shirt"><span>S</span></div>
+                </div>
+                <div class="tutor-wave" id="tutor-wave" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="tutor-state-copy">
+                  <span id="tutor-state-kicker">BEREIT, WENN DU ES BIST</span>
+                  <strong id="tutor-state-label">Wähl ein Thema und leg los.</strong>
+                </div>
+              </div>
+
+              <div class="tutor-topics" id="tutor-topics" role="group" aria-label="Gesprächsthema wählen">
+                <button class="is-active" type="button" data-tutor-topic="alltag">Alltag in Wien</button>
+                <button type="button" data-tutor-topic="arbeit">Arbeit</button>
+                <button type="button" data-tutor-topic="smalltalk">Small Talk</button>
+                <button type="button" data-tutor-topic="frei">Freies Gespräch</button>
+              </div>
+
+              <div class="tutor-controls">
+                <button class="tutor-side-control" id="tutor-mute-button" type="button" aria-label="Mikrofon stummschalten" disabled>
+                  <span aria-hidden="true">⌁</span><small>Stumm</small>
+                </button>
+                <button class="tutor-start-button" id="tutor-start-button" type="button">
+                  <span class="tutor-mic-icon" aria-hidden="true"></span>
+                  <strong>Gespräch starten</strong>
+                </button>
+                <button class="tutor-side-control" id="tutor-feedback-button" type="button" aria-label="Persönliches Feedback anfordern" disabled>
+                  <span aria-hidden="true">✦</span><small>Feedback</small>
+                </button>
+              </div>
+              <p class="tutor-privacy">
+                <span aria-hidden="true">◉</span> Mikrofon und Kamera werden erst im Gespräch aktiviert. Tavus verarbeitet den Stream live; Sog's speichert keine Aufnahme.
+              </p>
+            </section>
+
+            <aside class="tutor-coach-panel">
+              <div class="tutor-panel-heading">
+                <div><span>LIVE-MITSCHRIFT</span><h2>Euer Gespräch</h2></div>
+                <button id="tutor-clear-transcript" type="button" aria-label="Mitschrift löschen">↺</button>
+              </div>
+              <div class="tutor-transcript" id="tutor-transcript" aria-live="polite">
+                <div class="tutor-empty-transcript" id="tutor-empty-transcript">
+                  <span>„</span>
+                  <p>Hier erscheinen eure Sätze. Kleine Fehler dürfen bleiben — zuerst kommt der Redefluss.</p>
+                </div>
+              </div>
+
+              <div class="tutor-live-metrics">
+                <div><span>Deine Wörter</span><strong id="tutor-word-count">0</strong></div>
+                <div><span>Gesprächszüge</span><strong id="tutor-turn-count">0</strong></div>
+                <div><span>Füllwörter</span><strong id="tutor-filler-count">0</strong></div>
+              </div>
+
+              <div class="tutor-coach-note" id="tutor-coach-note">
+                <div class="coach-avatar" aria-hidden="true">S</div>
+                <div><span>SOG'S COACH</span><p>Ich korrigiere nur, wenn es dich wirklich weiterbringt. Sag jederzeit „Gib mir Feedback“.</p></div>
+              </div>
+
+              <div class="tutor-connection-note" id="tutor-connection-note">
+                <strong id="tutor-connection-title">Tavus-Video vorbereiten</strong>
+                <p id="tutor-connection-copy">Füge <code>TAVUS_API_KEY</code> und <code>TAVUS_PERSONA_ID</code> in deiner lokalen <code>.env</code> ein. Bis dahin startet automatisch der bisherige Voice-Tutor.</p>
+              </div>
+            </aside>
+          </div>
+          <audio id="tutor-audio" autoplay></audio>
+        </section>
+
         <section class="view phrase-library" id="phrases-view" data-view="phrases">
           <div class="phrase-hero section-wrap">
             <div>
@@ -407,6 +534,7 @@
 
       <nav class="mobile-nav" aria-label="Mobile Navigation">
         <button class="is-active" type="button" data-view-target="home"><span aria-hidden="true">⌂</span>Heute</button>
+        <button type="button" data-view-target="tutor"><span class="mobile-live-icon" aria-hidden="true">●</span>Tutor</button>
         <button type="button" data-view-target="phrases"><span aria-hidden="true">“</span>Wendungen</button>
         <button type="button" data-view-target="progress"><span aria-hidden="true">↗</span>Fortschritt</button>
       </nav>
@@ -444,6 +572,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=8"></script>
+    <script src="realtime-tutor.js?v=8"></script>
   </body>
 </html>

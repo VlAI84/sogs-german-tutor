@@ -1,0 +1,15 @@
+{
+  "name": "sogs-german-tutor",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Austrian German fluency trainer with an OpenAI Realtime voice tutor",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "check": "node --check server.mjs && node --check app.js && node --check realtime-tutor.js && node --check service-worker.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

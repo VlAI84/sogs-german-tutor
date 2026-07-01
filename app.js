@@ -989,6 +989,7 @@ function handleLaunchRoute() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("start") === "training") startScenario("wuerstelstand");
   else if (params.get("view") === "phrases") switchView("phrases");
+  else if (params.get("view") === "tutor") switchView("tutor");
 }
 
 document.addEventListener("click", (event) => {
